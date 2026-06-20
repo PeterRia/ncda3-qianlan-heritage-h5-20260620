@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>贵州蜡染与刺绣非遗展</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=DM+Serif+Display&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #061A2A;
+      --dark-2: #0A263B;
+      --light-on-dark: #F6FCFF;
+      --light-on-dark-2: #E0EBF0;
+      --body: #071C2C;
+      --muted: #314758;
+      --indigo: #123A63;
+      --indigo-deep: #061A2A;
+      --silver: #EAF1F4;
+      --mist: #F6FAFB;
+      --cinnabar: #A23A32;
+      --paper: #FFFFFF;
+      --texture-hero: url('assets/texture-hero-batik.png');
+      --texture-footer: url('assets/texture-footer-silver-stitch.png');
+      --texture-paper: url('assets/texture-paper-batik-swatch.png');
+      --texture-partner: url('assets/texture-partner-indigo-wash.png');
+      --sans: 'Noto Sans SC', 'Space Grotesk', -apple-system, system-ui, sans-serif;
+      --serif: 'Noto Serif SC', 'DM Serif Display', 'Songti SC', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+      --shadow-primary: 0 1px 2px 0 rgba(6,26,42,0.12), 0 4px 4px 0 rgba(6,26,42,0.1),
+        0 9px 6px 0 rgba(6,26,42,0.06), 0 17px 7px 0 rgba(6,26,42,0.02),
+        0 26px 7px 0 rgba(6,26,42,0), inset 0 2px 8px 0 rgba(255,255,255,0.48);
+      --shadow-secondary: 0 0 0 0.5px rgba(0,0,0,0.05), 0 4px 30px rgba(0,0,0,0.08);
+      --shadow-card: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background:
+        linear-gradient(90deg, rgba(6,26,42,0.025) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(6,26,42,0.018) 1px, transparent 1px),
+        #fff;
+      background-size: 88px 88px, 88px 88px, auto;
+      color: var(--body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(6,26,42,0.035) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(6,26,42,0.028) 1px, transparent 1px);
+      background-size: 88px 88px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), transparent 72%);
+    }
+    .serif { font-family: var(--serif); font-weight: 500; }
+    .mono { font-family: var(--mono); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    svg { display: block; }
+
+    @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; }
+    .reveal.in-view { animation: fadeInUp 0.8s ease-out forwards; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 9999px; padding: 12px 28px; font-size: 0.95rem; font-weight: 500; transition: transform .25s ease, box-shadow .25s ease; white-space: nowrap; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--dark); color: #fff; box-shadow: var(--shadow-primary); }
+    .btn-secondary { background: #fff; color: var(--dark); box-shadow: var(--shadow-secondary); }
+    .btn-tertiary { background: #fff; color: var(--dark); box-shadow: var(--shadow-secondary), var(--shadow-card); }
+
+    .site-menu {
+      position: sticky;
+      top: 18px;
+      z-index: 60;
+      width: min(1120px, calc(100% - 32px));
+      margin: 18px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 8px 10px 8px 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88)),
+        var(--texture-footer) center/cover;
+      box-shadow: var(--shadow-secondary);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .site-menu::before {
+      content: "";
+      position: absolute;
+      inset: 7px auto 7px 9px;
+      width: 44px;
+      border-radius: 999px;
+      background: var(--texture-hero) center/cover;
+      opacity: .92;
+      z-index: -1;
+    }
+    .menu-mark { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--dark); white-space: nowrap; padding-left: 48px; }
+    .menu-links { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .menu-links a { transition: color .2s ease; }
+    .menu-links a:hover { color: var(--dark); }
+    .menu-action { padding: 10px 18px; font-size: 0.88rem; }
+
+    .hero {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 54px 24px 0;
+      display: grid;
+      grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+      gap: clamp(32px, 7vw, 96px);
+      align-items: end;
+      text-align: left;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: -9vw;
+      top: -26px;
+      width: min(46vw, 620px);
+      height: 260px;
+      border-radius: 999px;
+      background: var(--texture-hero) center/cover;
+      opacity: .12;
+      filter: saturate(1.05);
+      transform: rotate(-6deg);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 7vw;
+      bottom: -42px;
+      width: min(28vw, 360px);
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--cinnabar), transparent);
+      opacity: .55;
+      pointer-events: none;
+    }
+    .hero-copy { max-width: 440px; }
+    .logo { font-family: var(--serif); font-size: 32px; font-weight: 700; color: var(--dark); letter-spacing: -0.02em; margin-bottom: 16px; }
+    .tagline { font-family: var(--mono); font-size: 0.75rem; color: var(--cinnabar); margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-h { font-size: 32px; line-height: 1.1; color: var(--dark-2); letter-spacing: -0.02em; white-space: nowrap; }
+    .hero-desc { display: flex; flex-direction: column; gap: 24px; font-size: 0.9rem; color: var(--body); line-height: 1.75; margin-top: 20px; }
+    .hero-cta { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .hero-photo {
+      position: relative;
+      min-height: 520px;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(6,26,42,0.18);
+      background: var(--silver);
+    }
+    .hero-photo::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(255,255,255,0.42);
+      border-radius: 22px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 38%;
+      background: linear-gradient(180deg, transparent, rgba(4,17,28,0.42));
+      pointer-events: none;
+    }
+    .hero-photo img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
+    .hero-photo figcaption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      color: var(--dark);
+      font: 12px/1.2 var(--mono);
+      letter-spacing: .08em;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 2;
+    }
+
+    .marquee { margin: 76px 0 72px; overflow: hidden; width: 100%; padding: 18px 0; border-block: 1px solid rgba(6,26,42,0.06); background: linear-gradient(180deg, rgba(255,255,255,0), rgba(246,250,251,0.66), rgba(255,255,255,0)); }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+    .marquee-track img { height: 280px; width: auto; object-fit: cover; margin: 0 12px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); background: #eef4f6; }
+
+    .quote-sec {
+      position: relative;
+      padding: 72px 32px;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      border-radius: 36px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.96), rgba(255,255,255,0.78)),
+        var(--texture-paper) center/cover;
+      box-shadow: 0 20px 70px rgba(6,26,42,0.08);
+      overflow: hidden;
+    }
+    .quote-sec::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(6,26,42,0.08);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+    .quote-icon { color: #0f172a; margin: 0 auto 20px; }
+    .quote-big { font-size: 32px; line-height: 1.1; color: var(--dark-2); letter-spacing: -0.02em; }
+    .quote-author { font-style: italic; font-size: 0.875rem; color: var(--muted); margin-top: 24px; }
+    .logo-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 28px; color: #0f172a; font-weight: 500; font-size: 22px; }
+    .logo-row span { padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.72); box-shadow: inset 0 0 0 1px rgba(6,26,42,0.07); }
+    .parallax-wrap { max-width: 320px; margin: 40px auto 0; overflow: hidden; border-radius: 16px; }
+    .parallax-img { width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); will-change: transform; background: #eef4f6; }
+
+    .pricing { padding: 56px 24px 104px; }
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 28px; max-width: 1100px; margin: 0 auto; align-items: stretch; }
+    .price-card {
+      min-height: 430px;
+      border-radius: 40px;
+      padding: 44px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+    .price-card.dark {
+      background-image:
+        linear-gradient(135deg, rgba(5,26,36,0.94), rgba(9,39,62,0.88)),
+        url('assets/pricing-batik-bg.png');
+      color: var(--light-on-dark);
+      box-shadow: inset 0 2px 24px rgba(255,255,255,0.08), 0 22px 58px rgba(6,26,42,0.18);
+    }
+    .price-card.light {
+      background-image:
+        linear-gradient(120deg, rgba(255,255,255,0.96) 0%, rgba(255,247,245,0.88) 58%, rgba(240,245,247,0.78) 100%),
+        url('assets/pricing-embroidery-bg.png');
+      color: var(--dark-2);
+      box-shadow: 0 22px 58px rgba(6,26,42,0.10);
+      border: 1px solid rgba(6,26,42,0.06);
+    }
+    .price-title { font-size: 28px; font-weight: 600; margin: 0 0 24px; letter-spacing: -0.01em; }
+    .price-desc { font-size: 0.9rem; line-height: 1.75; opacity: 0.85; }
+    .price-card.dark .price-desc { color: var(--light-on-dark-2); }
+    .price-amt { font-size: 1.5rem; font-weight: 500; margin-top: auto; padding-top: 44px; }
+    .price-amt small { display: block; font-size: 0.85rem; opacity: 0.7; margin-top: 4px; }
+    .price-cta { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin-top: 28px; min-height: 48px; }
+    .price-card .btn { min-width: 132px; justify-content: center; }
+    .price-card.dark .btn-primary {
+      background: rgba(255,255,255,0.94);
+      color: var(--dark);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.22), inset 0 2px 8px rgba(255,255,255,0.65);
+    }
+    .price-card.dark .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18), 0 14px 32px rgba(0,0,0,0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .carousel-sec {
+      position: relative;
+      padding: 88px 0;
+      margin-top: 30px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0), rgba(246,250,251,0.72), rgba(255,255,255,0)),
+        radial-gradient(circle at 12% 18%, rgba(162,58,50,0.06), transparent 24%);
+    }
+    .carousel-head { display: flex; flex-direction: column; gap: 16px; max-width: 896px; margin: 0 auto 40px; padding: 0 24px; }
+    .carousel-head .h { font-size: 32px; line-height: 1.1; color: var(--dark-2); letter-spacing: -0.02em; }
+    .carousel-meta { display: flex; align-items: center; gap: 10px; color: #0f172a; font-weight: 500; }
+    .stars { display: flex; gap: 2px; }
+    .carousel-controls { display: flex; gap: 12px; }
+    .c-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(13,33,44,0.2); display: grid; place-items: center; color: var(--dark-2); transition: background .2s; }
+    .c-btn:hover { background: rgba(13,33,44,0.05); }
+    .carousel-viewport { overflow: hidden; padding: 0 24px; }
+    .carousel-track { display: flex; gap: 24px; transition: transform 0.8s cubic-bezier(0.4,0,0.2,1); }
+    .t-card {
+      flex: 0 0 427.5px;
+      max-width: 427.5px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.96), rgba(248,251,252,0.88)),
+        var(--texture-footer) center/cover;
+      border: 1px solid rgba(6,26,42,0.05);
+      border-radius: 40px;
+      box-shadow: 0 14px 48px rgba(6,26,42,0.09);
+      padding: 32px 96px 32px 40px;
+    }
+    .t-quote-mark { color: var(--dark-2); margin-bottom: 16px; }
+    .t-text { font-size: 1rem; color: var(--dark-2); line-height: 1.7; }
+    .t-author { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+    .t-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .t-name { font-weight: 600; font-size: 0.875rem; }
+    .t-role { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .projects { position: relative; max-width: 1200px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-direction: column; gap: 76px; }
+    .projects::before {
+      content: "纹样展项";
+      align-self: flex-start;
+      margin-left: min(9vw, 112px);
+      font: 12px/1 var(--mono);
+      letter-spacing: .18em;
+      color: var(--cinnabar);
+      text-transform: uppercase;
+    }
+    .project-item { position: relative; isolation: isolate; }
+    .project-item::before {
+      content: "";
+      position: absolute;
+      left: min(3vw, 42px);
+      top: -30px;
+      width: min(48vw, 520px);
+      height: 170px;
+      border-radius: 999px;
+      opacity: .13;
+      background-size: cover;
+      background-position: center;
+      transform: rotate(-3deg);
+      z-index: -1;
+    }
+    .project-item[data-texture="paper"]::before { background-image: var(--texture-paper); }
+    .project-item[data-texture="hero"]::before { background-image: var(--texture-hero); }
+    .project-item[data-texture="footer"]::before { background-image: var(--texture-footer); }
+    .project-item[data-texture="partner"]::before { background-image: var(--texture-partner); }
+    .project-text { margin-left: 80px; }
+    .project-name { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--dark); display: inline-flex; align-items: center; gap: 14px; }
+    .project-name::after { content: ""; width: 64px; height: 1px; background: color-mix(in srgb, var(--cinnabar) 60%, transparent); }
+    .project-desc { font-size: 0.9rem; color: rgba(5,26,36,0.7); margin-top: 8px; line-height: 1.7; }
+    .project-img { width: 100%; height: min(58vw, 620px); min-height: 320px; margin-top: 24px; border-radius: 22px; box-shadow: 0 18px 56px rgba(6,26,42,0.16); object-fit: cover; background: #eef4f6; outline: 1px solid rgba(255,255,255,0.55); outline-offset: -10px; }
+
+    .partner { padding: 48px 24px; }
+    .partner-box {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 192px 24px;
+      border-radius: 40px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.9), rgba(248,251,252,0.86)),
+        var(--texture-paper) center/cover;
+      box-shadow: 0 24px 80px rgba(6,26,42,0.11);
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .partner-box::before {
+      content: "";
+      position: absolute;
+      inset: auto -8% -42% -8%;
+      height: 68%;
+      background: var(--texture-partner) center/cover;
+      opacity: .32;
+      filter: saturate(1.05);
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.95), transparent 84%);
+      z-index: 0;
+    }
+    .partner-box::after {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(6,26,42,0.08);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+    .partner-h { font-family: var(--serif); font-size: 48px; color: var(--dark-2); margin-bottom: 48px; position: relative; z-index: 2; font-weight: 700; }
+    .partner-cta { position: relative; z-index: 2; }
+    .partner-cta .btn-primary { padding: 8px 24px 8px 8px; gap: 12px; }
+    .partner-cta .btn-primary img { width: 40px; height: 40px; border-radius: 50%; }
+    .trail-img { position: absolute; width: 120px; border-radius: 12px; pointer-events: none; z-index: 1; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: opacity 1s ease, transform 1s ease; }
+
+    .footer {
+      position: relative;
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 42px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      border-radius: 34px;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.94), rgba(247,250,251,0.82)),
+        var(--texture-footer) center/cover;
+      box-shadow: 0 18px 56px rgba(6,26,42,0.09);
+      overflow: hidden;
+    }
+    .footer::before {
+      content: "贵州蜡染与刺绣";
+      position: absolute;
+      left: 34px;
+      bottom: -8px;
+      font: 700 clamp(42px, 9vw, 104px)/1 var(--serif);
+      color: rgba(6,26,42,0.055);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .footer > * { position: relative; z-index: 1; }
+    .footer-links { display: flex; align-items: flex-start; gap: 48px; }
+    .footer-col { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: 1rem; color: var(--body); transition: opacity .2s; }
+    .footer-col a:hover { opacity: 0.7; }
+    .copyright { max-width: 1200px; margin: 0 auto; padding: 18px 24px 120px; display: flex; justify-content: space-between; gap: 24px; font-size: 0.875rem; color: var(--body); }
+
+    .bottom-nav { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 16px; background: linear-gradient(90deg, rgba(255,255,255,0.97), rgba(255,255,255,0.88)), var(--texture-hero) center/cover; border-radius: 9999px; padding: 8px 32px; box-shadow: var(--shadow-primary); border: 1px solid rgba(6,26,42,0.06); }
+    .bottom-nav .v { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--dark); }
+
+    @media (min-width: 768px) {
+      .hero { padding-top: 64px; }
+      .logo, .hero-h { font-size: 40px; }
+      .hero-desc { font-size: 1rem; }
+      .hero-cta { flex-direction: row; gap: 16px; }
+      .marquee-track img { height: 500px; }
+      .quote-big, .carousel-head .h { font-size: 40px; }
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .price-card { padding: 52px 56px 46px; }
+      .carousel-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+      .project-text { margin-left: 112px; }
+      .project-name { font-size: 30px; }
+      .footer { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+      .partner-h { font-size: 64px; }
+    }
+    @media (min-width: 1024px) {
+      .logo, .hero-h, .quote-big, .carousel-head .h { font-size: 44px; }
+      .partner-h { font-size: 80px; }
+    }
+    @media (max-width: 767px) {
+      .site-menu { top: 10px; width: calc(100% - 20px); padding-left: 14px; }
+      .menu-links { display: none; }
+      .menu-action { padding: 9px 14px; }
+      .hero { grid-template-columns: 1fr; padding-top: 34px; gap: 28px; }
+      .hero::before { width: 78vw; height: 160px; left: -22vw; top: -10px; opacity: .1; }
+      .hero::after { right: 22px; bottom: -24px; width: 42vw; }
+      .hero-copy { max-width: none; }
+      .hero-photo { min-height: 360px; border-radius: 24px; }
+      .hero-photo img { min-height: 360px; }
+      .hero-photo figcaption { align-items: flex-start; flex-direction: column; border-radius: 18px; }
+      .marquee-track { animation-duration: 10s; }
+      .hero-h { white-space: normal; }
+      .quote-sec { margin-inline: 14px; padding: 54px 22px; border-radius: 26px; }
+      .quote-sec::before { inset: 14px; border-radius: 20px; }
+      .pricing { padding-bottom: 96px; }
+      .price-card { min-height: 390px; }
+      .price-cta { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; }
+      .logo-row { flex-wrap: wrap; font-size: 18px; }
+      .project-text { margin-left: 24px; }
+      .project-item::before { left: -28px; width: 78vw; height: 120px; opacity: .11; }
+      .t-card { flex-basis: calc(100vw - 48px); max-width: calc(100vw - 48px); padding: 32px 24px; }
+      .partner-box { padding: 132px 18px; border-radius: 28px; }
+      .footer { margin-inline: 14px; padding: 34px 24px; border-radius: 26px; }
+      .footer::before { left: 22px; font-size: 42px; }
+      .bottom-nav { width: calc(100vw - 32px); justify-content: space-between; padding: 8px 16px; }
+      .copyright { flex-direction: column; padding-bottom: 116px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-menu" aria-label="非遗页面菜单">
+    <a class="menu-mark serif" href="#top">黔蓝工艺志</a>
+    <div class="menu-links">
+      <a href="#craft">工艺</a>
+      <a href="#voices">声音</a>
+      <a href="#projects">展项</a>
+      <a href="#partner">共创</a>
+    </div>
+    <a class="btn btn-primary menu-action" href="#projects">进入长卷</a>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div class="logo serif reveal" style="animation-delay:.1s">黔蓝工艺志</div>
+      <div class="tagline mono reveal" style="animation-delay:.2s">贵州蜡染 / 苗绣长卷</div>
+      <h1 class="hero-h reveal" style="animation-delay:.3s">把山水染进<span class="serif">蓝布，</span><br />把族群记忆<span class="serif">绣成光。</span></h1>
+      <div class="hero-desc reveal" style="animation-delay:.4s">
+        <p>贵州蜡染与刺绣，是从山地村寨、蓝靛染缸、银饰衣襟和母亲的针线里生长出来的视觉语言。</p>
+        <p>这是一页为非遗而做的长卷展厅：真实影像、蓝靛色系、艺术字与细密纹样共同构成视觉主线。</p>
+        <p>从作坊到展厅，从衣襟到当代视觉，每一屏都让非遗元素成为页面结构的一部分。</p>
+      </div>
+      <div class="hero-cta reveal" style="animation-delay:.5s">
+        <a class="btn btn-primary" href="#projects">进入展陈</a>
+        <a class="btn btn-secondary" href="#craft">查看工艺</a>
+      </div>
+    </div>
+    <figure class="hero-photo reveal" style="animation-delay:.55s">
+      <img class="heritage-img" src="assets/batik-indigo-courtyard.png" alt="贵州苗寨院落中匠人展开蓝白蜡染长布" data-fallback="batik" />
+      <figcaption><span>蓝靛染缸</span><span>黔东南山地村寨</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-label="贵州蜡染与刺绣图像长廊">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <section class="quote-sec" id="craft">
+    <svg class="quote-icon reveal" style="animation-delay:.1s" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+    <h2 class="quote-big reveal" style="animation-delay:.2s">每一道<span class="serif">蜡痕</span>都在留白，每一针<span class="serif">苗绣</span>都在记事</h2>
+    <div class="quote-author reveal" style="animation-delay:.3s">贵州非遗手工艺展陈叙事</div>
+    <div class="logo-row reveal" style="animation-delay:.4s">
+      <span style="width:80px">蜡刀</span>
+      <span style="width:83px">蓝靛</span>
+      <span style="width:110px">针脚</span>
+    </div>
+    <div class="parallax-wrap reveal" style="animation-delay:.5s">
+      <img class="parallax-img heritage-img" id="parallax-img" alt="贵州苗族刺绣盛装与蓝白蜡染背景" data-fallback="portrait" src="assets/festival-costume-portrait.png" />
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="pricing-grid">
+      <div class="price-card dark reveal" style="animation-delay:.1s">
+        <h3 class="price-title">蜡染工艺</h3>
+        <p class="price-desc">以铜刀蘸蜡，在布面写下蝴蝶、鱼鸟、山水与铜鼓纹。<br />入蓝靛、退蜡、显纹，白与蓝的裂痕成为时间的证据。</p>
+        <div class="price-amt">防染成纹<small>绘蜡 / 浸染 / 脱蜡 / 晾晒</small></div>
+        <div class="price-cta">
+          <a class="btn btn-primary" href="#projects">看纹样谱</a>
+          <a class="btn btn-secondary" href="#partner">参与共创</a>
+        </div>
+      </div>
+      <div class="price-card light reveal" style="animation-delay:.2s">
+        <h3 class="price-title">贵州刺绣</h3>
+        <p class="price-desc">以丝线、银片和布料构成族群叙事。<br />蝴蝶妈妈、迁徙故事、鸟兽花草，藏在衣襟、背扇与节庆盛装里。</p>
+        <div class="price-amt">针脚记忆<small>平绣 / 锁绣 / 破线 / 贴布</small></div>
+        <div class="price-cta">
+          <a class="btn btn-tertiary" href="#voices">听见传承</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="carousel-sec" id="voices">
+    <div class="carousel-head">
+      <h2 class="h reveal" style="animation-delay:.1s">从<span class="serif">匠人</span>到观者</h2>
+      <div style="display:flex; align-items:center; gap:24px; justify-content:space-between" class="reveal">
+        <div class="carousel-meta">
+          <span class="stars" id="stars"></span>
+          <span>手艺回声</span>
+        </div>
+        <div class="carousel-controls">
+          <button class="c-btn" id="prev" aria-label="上一条">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="c-btn" id="next" aria-label="下一条">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-viewport">
+      <div class="carousel-track" id="carousel-track"></div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects"></section>
+
+  <section class="partner" id="partner">
+    <div class="partner-box" id="partner-box">
+      <h2 class="partner-h serif">让非遗进入今天</h2>
+      <div class="partner-cta">
+        <a class="btn btn-primary" href="#top">
+          <img id="qian-av" alt="黔蓝工艺志标识" />
+          回到开场
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="btn btn-primary" href="#craft" style="align-self:flex-start">重新看工艺</a>
+    <div style="display:flex; align-items:flex-start; gap:24px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      <div class="footer-links">
+        <div class="footer-col">
+          <a href="#craft">工艺</a>
+          <a href="#projects">展项</a>
+          <a href="#voices">声音</a>
+        </div>
+        <div class="footer-col">
+          <a href="#partner">共创</a>
+          <a href="#top">返回顶部</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="copyright">
+    <span>贵州蜡染与刺绣非遗展示页</span>
+    <span>黔东南 / 贵州 / 中国</span>
+  </div>
+
+  <nav class="bottom-nav" aria-label="页面快捷导航">
+    <span class="v serif">黔</span>
+    <a class="btn btn-primary" href="#projects">看展陈</a>
+  </nav>
+
+  <script>
+    function avatar(initials, bg, fg) {
+      fg = fg || '#ffffff';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">' +
+        '<rect width="96" height="96" rx="48" fill="' + bg + '"/>' +
+        '<text x="48" y="48" dy="0.35em" text-anchor="middle" font-family="Noto Serif SC, Songti SC, serif" font-size="34" font-weight="700" fill="' + fg + '">' + initials + '</text></svg>';
+      return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+    }
+
+    function withFallback(img, kind) {
+      img.onerror = function () {
+        img.onerror = null;
+        var backup = {
+          batik: 'assets/batik-indigo-courtyard.png',
+          wax: 'assets/wax-knife-pattern.png',
+          embroidery: 'assets/miao-embroidery-closeup.png',
+          mountain: 'assets/guizhou-mountain-textile.png',
+          portrait: 'assets/festival-costume-portrait.png',
+          exhibition: 'assets/heritage-exhibition-panels.png',
+          atlas: 'assets/pattern-atlas-indigo.png',
+          hands: 'assets/thread-needle-hands.png',
+          textureHero: 'assets/texture-hero-batik.png',
+          textureFooter: 'assets/texture-footer-silver-stitch.png',
+          texturePaper: 'assets/texture-paper-batik-swatch.png',
+          texturePartner: 'assets/texture-partner-indigo-wash.png'
+        };
+        img.src = backup[kind] || backup.batik;
+      };
+    }
+
+    var imageItems = [
+      { src: 'assets/batik-indigo-courtyard.png', kind: 'batik', alt: '贵州村寨院落中的蓝靛染缸与蜡染长布' },
+      { src: 'assets/wax-knife-pattern.png', kind: 'wax', alt: '铜蜡刀绘制蜡染纹样的工艺细节' },
+      { src: 'assets/miao-embroidery-closeup.png', kind: 'embroidery', alt: '贵州苗绣针脚与蝴蝶纹样细节' },
+      { src: 'assets/guizhou-mountain-textile.png', kind: 'mountain', alt: '贵州山地村寨与展开的蓝白蜡染长布' },
+      { src: 'assets/festival-costume-portrait.png', kind: 'portrait', alt: '贵州苗族刺绣盛装与银饰细节' },
+      { src: 'assets/heritage-exhibition-panels.png', kind: 'exhibition', alt: '当代展厅中的贵州蜡染与刺绣悬挂展陈' },
+      { src: 'assets/pattern-atlas-indigo.png', kind: 'atlas', alt: '贵州蜡染与苗绣图案谱系档案' },
+      { src: 'assets/thread-needle-hands.png', kind: 'hands', alt: '刺绣匠人双手穿针引线' }
+    ];
+    var textureItems = [
+      { src: 'assets/texture-hero-batik.png', kind: 'textureHero', alt: '深蓝蜡染布料纹理与蝴蝶纹样' },
+      { src: 'assets/texture-footer-silver-stitch.png', kind: 'textureFooter', alt: '银线苗绣与蓝靛朱砂针脚纹理' },
+      { src: 'assets/texture-paper-batik-swatch.png', kind: 'texturePaper', alt: '宣纸与蓝靛蜡染布样纹理' },
+      { src: 'assets/texture-partner-indigo-wash.png', kind: 'texturePartner', alt: '深靛蓝植物染水洗布纹' }
+    ];
+
+    (function () {
+      var track = document.getElementById('marquee-track');
+      var gallery = imageItems.concat(textureItems);
+      var all = gallery.concat(gallery);
+      all.forEach(function (item) {
+        var img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.alt;
+        img.loading = 'lazy';
+        withFallback(img, item.kind);
+        track.appendChild(img);
+      });
+    })();
+
+    (function () {
+      var starsEl = document.getElementById('stars');
+      var s = '';
+      for (var i = 0; i < 5; i++) {
+        s += '<svg width="20" height="20" viewBox="0 0 24 24" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>';
+      }
+      starsEl.innerHTML = s;
+    })();
+
+    var testimonials = [
+      { name: '银花阿姨', role: '黔东南苗绣传承人', text: '针线不是装饰，是我们把山路、节日和家族故事留在衣服上的方法。', av: avatar('绣', '#051A24', '#F6FCFF') },
+      { name: '蓝靛作坊', role: '蜡染工艺观察', text: '白布入缸之前看不见结局，退蜡以后，裂纹会把时间自己说出来。', av: avatar('染', '#0D212C', '#F6FCFF') },
+      { name: '青年设计师', role: '纹样再设计参与者', text: '真正打动人的不是复制传统，而是理解纹样背后的秩序，再让它进入今天的生活。', av: avatar('纹', '#273C46', '#F6FCFF') },
+      { name: '展厅观众', role: '非遗长卷体验者', text: '白色空间让蓝布安静下来，走近以后才发现每一块布都像一张地图。', av: avatar('观', '#123346', '#F6FCFF') },
+      { name: '村寨学徒', role: '新一代手艺学习者', text: '学蜡刀先学慢，学刺绣先学稳。速度退后，图案才会长出来。', av: avatar('承', '#1b4154', '#F6FCFF') }
+    ];
+    (function () {
+      var track = document.getElementById('carousel-track');
+      var tripled = testimonials.concat(testimonials).concat(testimonials);
+      tripled.forEach(function (t) {
+        var card = document.createElement('div');
+        card.className = 't-card';
+        card.innerHTML =
+          '<svg class="t-quote-mark" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v6c0 2.2-1.8 4-4 4v-2c1.1 0 2-.9 2-2H7V7zm8 0h4v6c0 2.2-1.8 4-4 4v-2c1.1 0 2-.9 2-2h-2V7z"/></svg>' +
+          '<p class="t-text">' + t.text + '</p>' +
+          '<div class="t-author"><img class="t-avatar" src="' + t.av + '" alt="' + t.name + '" />' +
+          '<div><div class="t-name">' + t.name + '</div><div class="t-role">&rarr; ' + t.role + '</div></div></div>';
+        track.appendChild(card);
+      });
+
+      var index = testimonials.length;
+      var CARD = 427.5 + 24;
+      var paused = false;
+      function apply() { track.style.transform = 'translateX(' + (-index * CARD) + 'px)'; }
+      apply();
+      function go(dir) {
+        index += dir;
+        apply();
+        if (index >= testimonials.length * 2) {
+          setTimeout(function () { track.style.transition = 'none'; index -= testimonials.length; apply(); void track.offsetWidth; track.style.transition = ''; }, 820);
+        } else if (index < testimonials.length) {
+          setTimeout(function () { track.style.transition = 'none'; index += testimonials.length; apply(); void track.offsetWidth; track.style.transition = ''; }, 820);
+        }
+      }
+      document.getElementById('next').addEventListener('click', function () { go(1); });
+      document.getElementById('prev').addEventListener('click', function () { go(-1); });
+      track.addEventListener('mouseenter', function () { paused = true; });
+      track.addEventListener('mouseleave', function () { paused = false; });
+      setInterval(function () { if (!paused) go(1); }, 3000);
+    })();
+
+    var projects = [
+      { name: '蓝靛入山', desc: '从贵州山地村寨、染缸、河谷水气与晾布场开始，建立蜡染的地域背景。', img: imageItems[3], texture: 'paper' },
+      { name: '蜡刀留白', desc: '聚焦防染成纹：蝴蝶、鱼鸟、水波、铜鼓与山纹在布面上形成可阅读的秩序。', img: imageItems[1], texture: 'hero' },
+      { name: '苗绣成书', desc: '以针脚讲述族群记忆，让衣襟、背扇、银饰与节庆盛装成为移动的档案。', img: imageItems[2], texture: 'footer' },
+      { name: '展厅再生', desc: '把传统工艺置入当代白色空间，保留手作温度，同时给今天的观众新的进入方式。', img: imageItems[5], texture: 'partner' }
+    ];
+    (function () {
+      var sec = document.getElementById('projects');
+      projects.forEach(function (p, i) {
+        var item = document.createElement('div');
+        item.className = 'project-item reveal';
+        item.setAttribute('data-texture', p.texture);
+        item.style.animationDelay = (0.1 * (i + 1)) + 's';
+        item.innerHTML =
+          '<div class="project-text"><div class="project-name serif">' + p.name + '</div>' +
+          '<div class="project-desc">' + p.desc + '</div></div>' +
+          '<img class="project-img heritage-img" src="' + p.img.src + '" alt="' + p.img.alt + '" data-fallback="' + p.img.kind + '" loading="lazy" />';
+        sec.appendChild(item);
+      });
+    })();
+
+    document.getElementById('qian-av').src = avatar('黔', '#051A24', '#F6FCFF');
+    document.querySelectorAll('.heritage-img').forEach(function (img) { withFallback(img, img.getAttribute('data-fallback') || 'batik'); });
+
+    (function () {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+
+    (function () {
+      var img = document.getElementById('parallax-img');
+      if (!img) return;
+      var ticking = false;
+      function update() {
+        var rect = img.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var progress = (vh - rect.top) / (vh + rect.height);
+        var offset = Math.max(-200, Math.min(200, (progress - 0.5) * 200));
+        img.style.transform = 'translateY(' + offset + 'px) scale(1.15)';
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    (function () {
+      var box = document.getElementById('partner-box');
+      if (!box) return;
+      var last = 0;
+      box.addEventListener('mousemove', function (ev) {
+        var now = Date.now();
+        if (now - last < 80) return;
+        last = now;
+        var rect = box.getBoundingClientRect();
+        var x = ev.clientX - rect.left;
+        var y = ev.clientY - rect.top;
+        var trailItems = imageItems.concat(textureItems);
+        var item = trailItems[Math.floor(Math.random() * trailItems.length)];
+        var img = document.createElement('img');
+        img.className = 'trail-img';
+        img.src = item.src;
+        img.alt = '';
+        withFallback(img, item.kind);
+        var rot = (Math.random() * 20 - 10);
+        img.style.left = (x - 60) + 'px';
+        img.style.top = (y - 40) + 'px';
+        img.style.transform = 'rotate(' + rot + 'deg) scale(1)';
+        box.appendChild(img);
+        requestAnimationFrame(function () {
+          img.style.opacity = '0';
+          img.style.transform = 'rotate(' + rot + 'deg) scale(0.6)';
+        });
+        setTimeout(function () { if (img.parentNode) img.parentNode.removeChild(img); }, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
